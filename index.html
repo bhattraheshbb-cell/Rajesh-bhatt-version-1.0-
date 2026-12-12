@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission 2027</title>
+<meta name="description" content="A professional personal planner app for 2027 in Hinglish, with tabs: today's timed task list, a history tab with a year heatmap and streak, goals, an English speaking roadmap, a content plan, habits and work-life balance. Each day's ticked tasks and notes are saved to the viewer's account. Clean sky-blue and white layout like a productivity or habit tracker app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#0b1726);--card:light-dark(#fff,#12233a);--ink:light-dark(#10223a,#e8f0f8);--mute:light-dark(#5b6b80,#9fb2c6);--line:light-dark(#dde5ee,#22374f);--sky:#4fb3e8;--sky2:light-dark(#e6f4fc,#15324d);--or:#ff7a1a;--hd:light-dark(#4fb3e8,#123552)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em;font-weight:600}
+h2{font-size:clamp(24px,4vw,32px)}h3{font-size:18px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,input,textarea{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 22px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--hd);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#fff;color:#10223a;font:700 15px Outfit;flex:none}
+.top h1{font-size:22px;margin:0}.top small{display:block;opacity:.9;font-size:13px}
+#sync{margin-left:auto;font-size:13px;background:#ffffff26;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.tabs{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:14px 14px 12px;color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:var(--ink);border-color:var(--or)}
+main{padding:24px 0 48px}
+[data-tab]{display:none}[data-tab].on{display:block}
+</style>
+<header class="top"><div class="wrap">
+<div class="logo">27</div>
+<div><h1>Mission 2027</h1><small>English · Content · Coding · Goals</small></div>
+<span id="sync">Record isi phone mein save hota hai</span>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs">
+<a href="#home">Home</a><a href="#aaj">Today's tasks</a><a href="#history">Data</a><a href="#padhai">Padhai</a><a href="#english">English</a><a href="#content">Content</a><a href="#goals">Goals</a><a href="#habits">Habits</a><a href="#balance">Balance</a>
+</div></nav>
+
+<main class="wrap">
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi span{font-size:13px;color:var(--mute)}.kpi strong{display:block;font:600 30px/1.15 Outfit}
+.kpi.hl{background:var(--sky);border-color:var(--sky);color:#10223a}.kpi.hl span{color:#10223a}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bar input{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.bar input[type=search]{flex:1 1 220px}
+.btn{height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.res{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.res button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 10px;min-height:40px;font-size:14px}
+.dh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end}
+.dh .d{font:600 clamp(22px,4vw,28px)/1.15 Outfit}
+.dh .pc{font:600 28px Outfit;color:var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--sky2);color:var(--ink);font-weight:500}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:14px}
+.prog i{display:block;height:100%;background:var(--or);width:0;transition:width .3s}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.tasks{list-style:none;margin:0;padding:0}
+.task{display:grid;grid-template-columns:40px 92px minmax(0,1fr);gap:10px;align-items:start;padding:12px 4px;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.task input{width:24px;height:24px;margin:4px 0 0 6px;accent-color:var(--or)}
+.task time{font-weight:600;font-size:14px;padding-top:4px;font-variant-numeric:tabular-nums}
+.task .k{display:inline-block;font-size:12px;font-weight:600;color:var(--c)}
+.task .k::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:6px}
+.task p{margin:0}
+.task.done p{text-decoration:line-through;color:var(--mute)}
+@media(max-width:520px){.task{grid-template-columns:36px minmax(0,1fr)}.task time,.task div{grid-column:2}.task time{padding:0}}
+.side{display:grid;gap:12px;align-content:start}
+.phrase{font:600 20px/1.3 Outfit}
+.wd{display:flex;flex-wrap:wrap;gap:6px}
+textarea{width:100%;min-height:120px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.hint{font-size:13px;color:var(--mute)}
+</style>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.now{background:var(--ink);color:var(--bg);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
+.now .hi{font:600 clamp(26px,5vw,38px)/1.1 Outfit;margin:0}
+.now .dt{opacity:.75;font-size:14px}
+.nt{background:color-mix(in srgb,var(--bg) 10%,transparent);border-radius:12px;padding:14px;border-left:5px solid var(--c,var(--or))}
+.nt small{display:block;font-size:12px;opacity:.75;margin-bottom:2px}
+.nt b{font:600 18px/1.3 Outfit}
+.nt time{display:block;font-size:14px;opacity:.85;margin-top:4px}
+.now .go{justify-self:start;height:46px;padding:0 18px;border-radius:10px;border:0;background:var(--or);color:#10223a;font-weight:700;margin-top:4px}
+.ring{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center}
+.ring svg{width:120px;height:120px}
+.ring .big{font:600 30px Outfit}
+.up{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.up li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;font-size:14px;padding:8px 0;border-top:1px solid var(--line)}
+.up time{font-weight:600;font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:16px}
+.tiles a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none;border-top:4px solid var(--c)}
+.tiles b{display:block;font:600 17px Outfit}.tiles span{font-size:13px;color:var(--mute)}
+</style>
+<section data-tab="home">
+<div class="hero">
+<div class="now">
+<p class="hi" id="hGreet">Namaste!</p>
+<div class="dt" id="hDate"></div>
+<div class="nt" id="hNow"></div>
+<button class="go" id="hGo">Aaj ke saare tasks dekho →</button>
+</div>
+<div class="card">
+<h3>Aaj ki progress</h3>
+<div class="ring">
+<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="hArc" cx="60" cy="60" r="50" fill="none" stroke="var(--or)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.2" stroke-dashoffset="314.2" transform="rotate(-90 60 60)"/></svg>
+<div><div class="big" id="hPc">0%</div><div class="hint" id="hCnt">0 kaam pure</div></div>
+</div>
+<ul class="up" id="hUp"></ul>
+</div>
+</div>
+<div class="kpis">
+<div class="kpi hl"><span>Challenge day</span><strong id="kDay">–</strong></div>
+<div class="kpi"><span>Streak (din)</span><strong id="kStreak">0</strong></div>
+<div class="kpi"><span>Total tasks done</span><strong id="kDone">0</strong></div>
+<div class="kpi"><span>2027 khatam hone mein</span><strong id="kLeft">–</strong></div>
+</div>
+<div class="tiles">
+<a href="#aaj" style="--c:var(--or)"><b>Today's tasks</b><span>Time ke saath kaam, tick karo</span></a>
+<a href="#history" style="--c:var(--sky)"><b>Data</b><span>Har din ka record, streak, mahine ka %</span></a>
+<a href="#padhai" style="--c:#6a5acd"><b>Padhai</b><span>SSC CHSL + coding ka plan aur progress</span></a>
+<a href="#english" style="--c:#ff7a1a"><b>English</b><span>12 mahine ka speaking roadmap</span></a>
+<a href="#content" style="--c:#d6457a"><b>Content</b><span>Video system aur milestones</span></a>
+<a href="#goals" style="--c:#2e9e5b"><b>Goals</b><span>Life goals aur 2027 ke aim</span></a>
+</div>
+</section>
+
+<style>
+.wt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.wt div{background:var(--sky2);border-radius:12px;padding:12px}
+.wt b{display:block;font:600 15px Outfit}.wt span{font-size:14px}
+.ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+@media(max-width:700px){.ps{grid-template-columns:minmax(0,1fr)}}
+.ps .card strong{display:block;font:600 30px Outfit}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cl li:last-child{border:0}
+.cl li.cur{font-weight:600}.cl li.cur b{color:var(--or)}
+</style>
+<section data-tab="padhai">
+<h2>Padhai: SSC CHSL (backup) + Coding</h2>
+<p class="lead">Roz shaam 6:30 se 8:00 tak padhai ka time hai: 45 minute coding aur 45 minute SSC. Tasks tab mein jo padhai wale kaam tick karte ho, unka record yahan dikhta hai.</p>
+<div class="ps">
+<div class="card"><span class="hint">SSC ke sessions is mahine</span><strong id="pS">0</strong><div class="prog"><i id="pSb"></i></div></div>
+<div class="card"><span class="hint">Coding ke sessions is mahine</span><strong id="pC">0</strong><div class="prog"><i id="pCb" style="background:#2b8fd9"></i></div></div>
+</div>
+<div class="card"><h3>SSC CHSL: hafte ka time-table (7:15–8:00 PM)</h3><div class="wt" id="sscWeek"></div>
+<p class="hint" style="margin:12px 0 0">Exam ki date aur pattern SSC ki official website (ssc.gov.in) pe check karte rehna.</p></div>
+<div class="g2">
+<div class="card"><h3>Coding syllabus (6:30–7:15 PM)</h3><ul class="cl" id="codeList"></ul></div>
+<div class="card"><h3>Padhai ke rules</h3><ul class="cl" id="studyRules"></ul></div>
+</div>
+</section>
+
+<section data-tab="aaj">
+<div class="bar">
+<button class="btn" id="prev" aria-label="Pichla din">‹</button>
+<input type="date" id="date" min="2026-12-12" max="2027-12-31" aria-label="Date chuno">
+<button class="btn" id="next" aria-label="Agla din">›</button>
+<button class="btn p" id="today">Aaj</button>
+<input type="search" id="q" placeholder="Search: Day 50, 15 March, interview, video…" aria-label="Search">
+</div>
+<div class="res" id="res"></div>
+<div class="card">
+<div class="dh"><div><div class="d" id="dTitle">–</div><div class="chips" id="dChips"></div></div><div class="pc" id="dPc">0%</div></div>
+<div class="prog"><i id="dProg"></i></div>
+</div>
+<div class="g2">
+<div class="card"><h3>Aaj ke kaam</h3><ol class="tasks" id="tasks"></ol></div>
+<div class="side">
+<div class="card"><h3>English line of the day</h3><div class="phrase" id="ph"></div><div class="hint" id="phHi" style="margin-top:4px"></div></div>
+<div class="card"><h3>Aaj ke 5 words</h3><div class="wd" id="words"></div></div>
+<div class="card"><h3>Daily note</h3><textarea id="note" placeholder="Aaj kya seekha, kya galti hui, kal kya better karunga…"></textarea><div class="hint" id="noteS">&nbsp;</div></div>
+</div>
+</div>
+</section>
+
+<style>
+.heat{display:grid;gap:8px}
+.hm{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center}
+.hm b{font:600 14px Outfit}
+.cells{display:flex;flex-wrap:wrap;gap:4px}
+.cells button{width:22px;height:22px;border-radius:5px;border:0;padding:0;background:var(--line)}
+.cells button.l1{background:#bfe3f7}.cells button.l2{background:#7cc6ee}.cells button.l3{background:var(--sky)}.cells button.l4{background:var(--or)}
+.cells button.t{outline:2px solid var(--ink);outline-offset:1px}
+.leg{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin:12px 0 0}
+.leg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td button{background:none;border:0;padding:0;color:var(--ink);font-weight:600;text-decoration:underline;min-height:32px}
+.mb{display:grid;gap:8px}
+.mr{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.mr .prog{margin:0}
+</style>
+<section data-tab="history">
+<h2>History: poore saal ka record</h2>
+<p class="lead">Har box ek din hai. Rang jitna gehra, us din utne zyada kaam pure hue. Kisi bhi box pe tap karke us din ka record kholo.</p>
+<div class="kpis">
+<div class="kpi hl"><span>Current streak</span><strong id="hStreak">0</strong></div>
+<div class="kpi"><span>Best streak</span><strong id="hBest">0</strong></div>
+<div class="kpi"><span>Active din</span><strong id="hActive">0</strong></div>
+<div class="kpi"><span>Average completion</span><strong id="hAvg">0%</strong></div>
+</div>
+<div class="card"><div class="heat" id="heat"></div>
+<div class="leg">Kam <i style="background:var(--line)"></i><i style="background:#bfe3f7"></i><i style="background:#7cc6ee"></i><i style="background:var(--sky)"></i><i style="background:var(--or)"></i> 100%</div></div>
+<div class="g2">
+<div class="card"><h3>Pichle din ka record</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Kaam</th><th>Note</th></tr></thead><tbody id="log"></tbody></table></div></div>
+<div class="card"><h3>Mahine ke hisaab se</h3><div class="mb" id="mbars"></div></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Backup</h3><p class="hint" style="margin:0 0 12px">Record isi phone ke browser mein save hota hai. Hafte mein ek baar backup download kar lo. Phone badlo toh Restore se wapas le aao.</p>
+<div class="bar"><button class="btn p" id="bk">Backup download</button><button class="btn" id="rs">Restore</button><input type="file" id="rf" accept=".json,application/json" hidden></div><div class="hint" id="bs"></div></div>
+</section>
+
+<style>
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.gl .card b{display:block;font:600 18px/1.25 Outfit;margin-bottom:4px}
+.gl .card{border-top:4px solid var(--sky)}
+.aim{display:grid}
+.aim div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.aim div:last-child{border:0}
+.aim span{font-weight:600;color:var(--or)}
+@media(max-width:520px){.aim div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section data-tab="goals">
+<h2>Life goals aur 2027 ka aim</h2>
+<p class="lead">Bade sapne lambi doori ke hain. 2027 ka kaam unki neev banana hai: skill, aadat aur pehchaan.</p>
+<div class="gl" id="lifeGoals"></div>
+<div class="card" style="margin-top:16px"><h3>2027 ke 8 aim (31 Dec 2027 tak)</h3><div class="aim" id="aims"></div></div>
+</section>
+
+<style>
+.st{display:grid;grid-template-columns:120px minmax(0,1fr) 52px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.st:last-child{border:0}
+.st b{font-family:Outfit;font-weight:600}.st small{color:var(--mute)}
+.st em{font-style:normal;font-weight:600;text-align:right;color:var(--or)}
+@media(max-width:560px){.st{grid-template-columns:minmax(0,1fr) 48px}.st b{grid-column:1/-1}}
+</style>
+<section data-tab="english">
+<h2>English speaking roadmap</h2>
+<p class="lead">Har mahine ek theme. Roz subah 30 minute bolne ki practice aur raat ko 5 line English diary. Right side ka number batata hai ki us mahine ke end tak level kitna hona chahiye.</p>
+<div class="card" id="engSteps"></div>
+</section>
+
+<style>
+.c3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.c3 ul{margin:0;padding-left:20px}.c3 li{margin:6px 0}
+</style>
+<section data-tab="content">
+<h2>Content creation plan</h2>
+<p class="lead">Niche: English speaking, "365 Days From Scratch" challenge. Roz ek video, Sunday ko batch recording aur review.</p>
+<div class="c3">
+<div class="card"><h3>Weekly system</h3><ul id="weekSys"></ul></div>
+<div class="card"><h3>Video format (8–12 min)</h3><ul id="vidFmt"></ul></div>
+<div class="card"><h3>Monthly milestones</h3><ul id="contentMs"></ul></div>
+</div>
+</section>
+
+<style>
+.wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.wk div{display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1.3fr);gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.wk s{text-decoration:none;color:var(--mute);font-size:14px}
+.wk em{font-style:normal;color:var(--or);font-weight:700}
+.wk span{font-weight:500}
+</style>
+<section data-tab="habits">
+<h2>18 kamzoriyan → 18 roz ki aadatein</h2>
+<p class="lead">Har kamzori ke saamne ek chhoti aadat hai. Ye aadatein roz ke plan mein pehle se daali gayi hain.</p>
+<div class="wk" id="wk"></div>
+</section>
+
+<style>
+.split{display:flex;height:48px;border-radius:10px;overflow:hidden;margin:6px 0 8px;font-size:12px;font-weight:600}
+.split span{display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;line-height:1.1}
+.sl{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-bottom:20px}
+.sl span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.rules .card b{display:block;font:600 17px Outfit;margin-bottom:4px}
+</style>
+<section data-tab="balance">
+<h2>Work-life balance: 24 ghante ka hisaab</h2>
+<p class="lead">Job wale din ka time aise bata hai. Neend aur aaram plan ka hissa hain, inhe kaatna mana hai.</p>
+<div class="split" id="split"></div>
+<div class="sl" id="sl"></div>
+<div class="rules" id="rules"></div>
+</section>
+
+</main>
+
+<script>
+{
+/* =========== DATA: yahan se sab kuch edit kar sakte ho =========== */
+const CAT={eng:['English','#ff7a1a'],con:['Content','#d6457a'],job:['Job','#7b8794'],cod:['Coding','#2b8fd9'],ssc:['SSC / Padhai','#6a5acd'],fit:['Health','#2e9e5b'],life:['Life / Aaram','#b08900']};
+
+const LIFE=[['Family ka pehla billionaire','Skill, content aur business, step by step.'],['BMW, phir Mercedes','Pehle income, phir savings, phir sapne ki gaadi.'],['Poori family ke liye ghar','Har mahine thodi bachat, jaldi shuru.'],['Gareeb logon ki madad','Free English content bhi ek madad hai.'],['Famous banna','Roz ek video, 365 din bina ruke.'],['Family ke liye sab afford karna','Ek se zyada income ke raste banana.']];
+
+const AIMS=[['English','Bina darr ke 10 minute English mein bolna, interview de sakna.'],['Content','365 Days challenge poora: roz ek video, koi din miss nahi.'],['Channel','Har mahine views aur subscribers pichle mahine se zyada.'],['Coding','HTML, CSS, JavaScript seekh ke apni website khud banana.'],['Exam (backup)','SSC CHSL 2027 ki poori taiyari, mock tests ke saath.'],['Health','Roz 30 minute exercise, 7 ghante neend.'],['Paisa','Har kharcha likhna, har mahine kuch bachat zaroor.'],['Mind','Roz English diary, overthinking kam, comparison band.']];
+
+const MONTHS=[
+{n:'Dec 2026',th:'Warm-up: roz bolne ki aadat',lv:5,t:['Apna introduction','Mera din kaisa gaya','Meri family','Mera kaam (lab)','Mere sapne','Meri favourite cheez'],c:'Daily video ki aadat pakki karna',k:'HTML: headings, paragraph, list'},
+{n:'January',th:'Basics: is/am/are, apna intro, daily words',lv:12,t:['Introduce yourself','Is / am / are','Daily routine bolna','Family ke baare mein','Ghar aur room describe karna','Numbers, time aur date bolna','Greetings aur small talk','My hometown'],c:'Roz video + intro aur thumbnail style fix karna',k:'HTML: links, images, tables, forms'},
+{n:'February',th:'Present tense: roz ki baatein',lv:20,t:['Simple present','Present continuous','Habits ke baare mein bolna','Shopping English','Phone pe baat karna','Do / does questions','Likes aur dislikes','Mera office day'],c:'Instagram reels shuru: hafte mein 3',k:'CSS: colors, fonts, spacing'},
+{n:'March',th:'Past tense: kahani sunana',lv:28,t:['Simple past','Was / were','Kal kya kiya','Bachpan ki yaad','Past continuous','Ek safar ki kahani','Did questions','Meri pehli job'],c:'Video ka hook aur storytelling better karna',k:'CSS: flexbox, layout'},
+{n:'April',th:'Future tense aur planning',lv:36,t:['Will vs going to','Kal ka plan batana','Mere 5 saal ke goals','Requests: can / could','Suggestions dena','Appointment lena','Will / shall questions','Weekend plan'],c:'Shorts series: "1 minute English"',k:'CSS: grid, responsive mobile design'},
+{n:'May',th:'Vocabulary aur phrasal verbs',lv:44,t:['Phrasal verbs: get','Phrasal verbs: take','Phrasal verbs: put','Feelings ke words','Office words','Market aur paisa ke words','Health ke words','Synonyms se baat sundar banana'],c:'Collab ya comment-reply video',k:'JavaScript: variables, if-else, loops'},
+{n:'June',th:'Interview aur office English',lv:52,t:['Tell me about yourself','Strengths aur weaknesses','Why should we hire you','Email likhna','Meeting mein bolna','Boss se baat karna','Complaint politely karna','Salary aur leave ki baat'],c:'Mock interview video series',k:'JavaScript: functions, arrays'},
+{n:'July',th:'Storytelling aur confidence',lv:60,t:['Ek movie ki kahani','Apni journey (confident tone)','Kisi inspiring insaan ke baare mein','Ek funny ghatna','Describe a place','Describe a person','Opinion dena: I think…','Experience share karna'],c:'Long video: "6 mahine ka safar"',k:'JavaScript: DOM, button click'},
+{n:'August',th:'Public speaking',lv:68,t:['2 minute speech: discipline','Speech: social media','Speech: education','Speech: technology','Pause aur tone','Body language','Stage fear todna','Speech: success'],c:'Live session ya public speaking challenge',k:'Git aur GitHub, website live karna'},
+{n:'September',th:'Discussion aur debate',lv:76,t:['Agree / disagree','For and against','Debate: online vs offline padhai','Debate: AI achha ya bura','Group discussion rules','Polite interruption','Conclusion dena','Debate: city vs village'],c:'Debate ya GD format video',k:'Project: quiz app banana'},
+{n:'October',th:'Advanced grammar',lv:84,t:['Conditionals (if)','Passive voice','Reported speech','Modals: should, must, might','Perfect tenses','Articles: a, an, the','Prepositions','Common galtiyan'],c:'"Galat vs Sahi" series',k:'JavaScript: storage, mini apps'},
+{n:'November',th:'Fluency aur pronunciation',lv:92,t:['Shadowing practice','Mushkil words bolna','Linking words','Speed aur clarity','Intonation','Fillers kam karna','10 minute non-stop bolna','Accent nahi, clarity'],c:'Best videos ki playlist + PDF notes',k:'Portfolio website banana'},
+{n:'December',th:'Confident speaker: review',lv:100,t:['Poore saal ka revision','Mera 2027 ka safar','Interview final practice','Speech: meri kahani','Viewers ke sawaal','2028 ke goals','Thank you video','Free bolna 15 minute'],c:'365 din complete: celebration video',k:'Revision + apni website update'}
+];
+
+const PHRASES=[['How’s it going?','Kya haal hai?'],['I’m on my way.','Main raste mein hoon.'],['Could you say that again?','Kya aap dobara bol sakte hain?'],['It’s not a big deal.','Koi badi baat nahi.'],['I’m looking forward to it.','Mujhe iska intezaar hai.'],['Let me think about it.','Mujhe sochne do.'],['I didn’t get you.','Main samjha nahi.'],['That makes sense.','Ye baat samajh aati hai.'],['I’ll get back to you.','Main aapko baad mein batata hoon.'],['Take your time.','Aaram se karo.'],['I’m running late.','Mujhe der ho rahi hai.'],['What do you mean?','Aapka matlab kya hai?'],['I’m used to it.','Mujhe iski aadat hai.'],['Keep it up!','Aise hi karte raho!'],['It’s up to you.','Ye aap par hai.'],['I couldn’t agree more.','Main poori tarah sehmat hoon.'],['Never mind.','Koi baat nahi, chhodo.'],['I’m about to leave.','Main nikalne wala hoon.'],['Better late than never.','Der aaye durust aaye.'],['I have no idea.','Mujhe nahi pata.'],['Count me in.','Mujhe bhi shaamil karo.'],['Let’s call it a day.','Aaj ke liye bas.'],['I’m on it.','Main kar raha hoon.'],['Practice makes perfect.','Abhyas se hi perfect bante hain.'],['No pain, no gain.','Mehnat ke bina kuch nahi.'],['I’ll give it a try.','Main koshish karunga.'],['That’s not what I meant.','Mera ye matlab nahi tha.'],['Sorry to bother you.','Pareshaan karne ke liye maaf karna.'],['Step by step.','Dheere dheere, kadam se kadam.'],['Easier said than done.','Kehna aasaan, karna mushkil.']];
+
+const WORDS=['confident','improve','habit','focus','achieve','routine','fluent','effort','patience','progress','discipline','mistake','practice','courage','goal','journey','consistent','manage','opportunity','success','grateful','challenge','decision','reliable','curious','explain','prepare','priority','respect','attitude','skill','balance','motivate','calm','proud','responsible','creative','honest','support','energy'];
+
+const SSC=['Weekly mock test + galtiyan likhna','Maths: arithmetic','Reasoning','English grammar','GK + current affairs','Maths: practice set','Reasoning + revision'];
+const FIT=['40 min walk + stretching','Pushups 3×10 + squats 3×15','20 min tez walk / jogging','Plank 3×30 sec + stretching','Pushups + squats','20 min jogging','Yoga + stretching'];
+const CONX=['','Hafte ki 6 video scripts likhna','Upload + 10 comments ka reply','Thumbnail practice + upload','Upload + 1 reel','Upload + analytics dekhna','Upload + 1 reel + kal ki recording ready'];
+
+const WEAK=[['English speaking','Roz 30 min bolna + 1 video'],['English reading','Roz 10 page English'],['Emotion control','Gussa aaye toh 10 saans, phir bolna'],['Money control','Har kharcha raat ko likhna'],['Time control','Har kaam ka fixed time (ye plan)'],['Distraction','Padhai mein phone door, timer lagana'],['Not fit','Roz 30 min exercise'],['Public fear','Roz camera ke saamne bolna'],['Communication','Roz ek naye insaan se baat'],['Not consistent','Streak: koi din zero nahi'],['Lazy work','Sabse mushkil kaam subah pehle'],['Taalte rehna','2-minute rule: bas shuru karo'],['Serious na lena','Raat ko 3 kaam ka review'],['Bad routine','5:30 uthna, 10 baje sona'],['Overthinking','Diary mein likh do, dimaag khaali'],['Comparison','Sirf kal wale khud se compare'],['Sapne bina action','Har sapne ka aaj ka 1 kaam'],['Sapne bina soche','Sunday ko plan + hisaab']];
+
+const RULES=[['Neend 7+ ghante','10 baje sona, 5:30 uthna. Neend kaatne se kaam nahi badhta.'],['Sunday aadha off','Subah kaam, shaam family, dost ya ghoomna.'],['Family call roz','Raat ke khane ke time ghar baat.'],['Job pe poora dhyan','9 se 5 sirf kaam. Lunch mein 10 min words revision.'],['Phone ka time fix','Scroll sirf 8:45 se 9 PM, baaki time kaam ka.'],['Bimaar ho toh rest','Aaram karo. Bas 5 min English bolna, streak bachao.'],['Mahine mein 1 treat','Achha khana ya movie, mehnat ka inaam.'],['Burnout check','Lagatar 3 din thakaan ho toh ek light day lo.']];
+
+/* =========== CODE =========== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const START=new Date(2026,11,12),END=new Date(2027,11,31),CH=new Date(2026,11,11);
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const diff=(a,b)=>Math.round((b-a)/864e5);
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const mOf=d=>d.getFullYear()===2026?MONTHS[0]:MONTHS[d.getMonth()+1];
+const today=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+
+function plan(d){
+const w=d.getDay(),m=mOf(d),n=diff(CH,d)+1,topic=m.t[(d.getDate()-1)%m.t.length];
+const vid=n<=365?'"365 Days English" Day '+n+' ki video record karna: '+topic:'Season 2 video: '+topic;
+const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()===d.getDate();
+const T=[];const a=(t,c,x)=>T.push({t,c,x});
+if(w===0){
+a('6:30–7:00','life','Uthna, paani, 5 min shaant baithna');
+a('7:00–7:40','fit',FIT[0]);
+a('7:40–8:30','life','Nahana, nashta, kamra saaf');
+a('8:30–9:30','eng','English: hafte ka revision. Saare topics ek baar zor se bolna');
+a('9:30–11:30','con','Batch recording: '+vid+' + agle 2 din ki backup videos');
+a('11:30–12:30','ssc',SSC[0]);
+a('12:30–2:00','life','Khana + aaram');
+a('2:00–3:00','cod','Coding: hafte ka mini project ('+m.k+')');
+a('3:00–7:00','life','Free time: family, dost, ghoomna. Koi kaam nahi');
+a('7:00–7:30','life','Weekly review: kya hua, kya miss hua, kitna kharcha hua');
+a('7:30–8:00','con','Agle hafte ke 6 video topics likhna');
+a('8:00–9:30','life','Khana, ghar call, movie ya aaram');
+a('9:30–10:00','eng','English diary: is hafte ki 5 achhi baatein');
+a('10:00','life','Sona');
+}else{
+a('5:30–5:45','life','Uthna, paani, bistar theek karna (phone nahi)');
+a('5:45–6:15','fit',FIT[w]);
+a('6:15–6:45','eng','Speaking practice: "'+topic+'". Sheeshe ke saamne 10 min + shadowing 10 min + record 10 min');
+a('6:45–7:30','con',vid);
+a('7:30–8:30','life','Nahana, nashta, job ki tayyari');
+a('8:30–9:00','eng','Raste mein English podcast ya video sunna');
+a('9:00–5:00','job','Job (lab). Lunch mein 10 min: aaj ke 5 words revise');
+a('5:00–5:45','life','Ghar aana, chai, aaram');
+a('5:45–6:30','con',CONX[w]);
+a('6:30–7:15','cod','Coding: '+m.k);
+a('7:15–8:00','ssc','SSC CHSL: '+SSC[w]);
+a('8:00–8:45','life','Khana + family ko call');
+a('8:45–9:00','life','Free time: phone, music, jo mann ho');
+a('9:00–9:30','eng','English reading 10 page + diary mein 5 line English mein');
+a('9:30–10:00','life','Kal ka plan, kharcha likhna, phone door');
+a('10:00','life','Sona');
+}
+if(d.getDate()===1)T.splice(2,0,{t:'Subah',c:'life',x:'Mahina shuru: is mahine ke 3 goals diary mein likhna ('+m.th+')'});
+if(last)T.push({t:'Raat',c:'life',x:'Mahine ka review: content, English, padhai, paisa. Kya badalna hai?'});
+return{T,m,n,topic};
+}
+const DAYS=[];for(let d=new Date(START);d<=END;d=add(d,1))DAYS.push({d,k:iso(d),tot:plan(d).T.length});
+
+/* ---- record (account mein save; na mile toh isi phone mein) ---- */
+let store={},mode='wait',db=null,uid=null,cur;
+try{store=JSON.parse(localStorage.getItem('mission2027')||'{}')}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('mission2027',JSON.stringify(store))}catch(e){}};
+const sync=t=>$('sync').textContent=t;
+const timers={};
+function persist(k){
+saveLocal();
+if(mode!=='db')return;
+clearTimeout(timers[k]);
+timers[k]=setTimeout(()=>{const s=store[k];db.doc('data/users/'+uid+'/'+k).set({done:s.done,note:s.note||'',at:Date.now()}).then(()=>sync('Saved ✓ account mein')).catch(()=>sync('Save nahi hua, phir try karo'))},400);
+}
+mode='local';
+function unlock(){show(cur,true);history_();kpis()}
+
+/* ---- Aaj tab ---- */
+const lvl=p=>p<=0?'':p<.25?'l1':p<.5?'l2':p<1?'l3':'l4';
+function show(d,keepNote){
+if(d<START)d=new Date(START);if(d>END)d=new Date(END);
+cur=d;const k=iso(d),p=plan(d),s=store[k]||{done:[],note:''},lock=mode==='wait';
+$('date').value=k;
+$('dTitle').textContent=DN[d.getDay()]+', '+d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear();
+$('dChips').innerHTML=[p.n<=365?'Day '+p.n+' / 365':'Season 2',p.m.th,'Topic: '+p.topic].map(x=>`<span class="chip">${esc(x)}</span>`).join('');
+$('tasks').innerHTML=p.T.map((t,i)=>{const[cn,cc]=CAT[t.c];const on=s.done.includes(i);return `<li class="task${on?' done':''}" style="--c:${cc}"><input type="checkbox" data-i="${i}" ${on?'checked':''} ${lock?'disabled':''} aria-label="Ho gaya"><time>${t.t}</time><div><span class="k">${cn}</span><p>${esc(t.x)}</p></div></li>`}).join('');
+const i=diff(START,d),ph=PHRASES[i%PHRASES.length];
+$('ph').textContent=ph[0];$('phHi').textContent=ph[1];
+$('words').innerHTML=[0,1,2,3,4].map(j=>`<span class="chip">${WORDS[(i*5+j)%WORDS.length]}</span>`).join('');
+if(!(keepNote&&document.activeElement===$('note')))$('note').value=s.note||'';
+$('note').disabled=lock;
+pc(p.T.length,s.done.length);
+if(location.hash.slice(1)!=='aaj'&&tab()==='aaj'){}
+}
+function pc(t,n){const v=t?Math.round(n/t*100):0;$('dProg').style.width=v+'%';$('dPc').textContent=v+'%'}
+
+function streaks(){
+const t=today();let curS=0,best=0,run=0;
+for(const x of DAYS){if(x.d>t)break;const s=store[x.k];const ok=s&&s.done.length/x.tot>=.5;run=ok?run+1:0;best=Math.max(best,run)}
+for(let d=new Date(t);d>=START;d=add(d,-1)){const s=store[iso(d)],tot=plan(d).T.length;if(s&&s.done.length/tot>=.5)curS++;else if(iso(d)!==iso(t))break}
+return{curS,best};
+}
+function kpis(){
+let tot=0;for(const k in store)tot+=(store[k].done||[]).length;
+const t=today(),{curS,best}=streaks();
+$('kDone').textContent=tot;$('kDay').textContent=Math.max(1,diff(CH,t)+1);$('kLeft').textContent=Math.max(0,diff(t,END));
+$('kStreak').textContent=curS;$('hStreak').textContent=curS;$('hBest').textContent=best;
+home();padhai();
+}
+
+/* ---- Home tab ---- */
+function mins(T){let prev=0;return T.map(t=>{const m=t.t.match(/(\d+):(\d+)/);if(!m)return prev;let v=+m[1]*60+ +m[2];while(v<prev)v+=720;prev=v;return v})}
+function home(){
+const now=new Date(),t=today(),k=iso(t),p=plan(t<START?START:t>END?END:t),s=store[k]||{done:[],note:''};
+const hr=now.getHours();
+$('hGreet').textContent=hr<12?'Good morning!':hr<17?'Good afternoon!':'Good evening!';
+$('hDate').textContent=DN[t.getDay()]+', '+t.getDate()+' '+MN[t.getMonth()]+' '+t.getFullYear()+' · Day '+Math.max(1,diff(CH,t)+1)+' of 365';
+const st=mins(p.T),nm=hr*60+now.getMinutes();let ci=0;st.forEach((v,i)=>{if(v<=nm)ci=i});
+if(nm<st[0])ci=-1;
+const c=ci<0?null:p.T[ci];
+if(c){const[cn,cc]=CAT[c.c];$('hNow').style.setProperty('--c',cc);$('hNow').innerHTML=`<small>Abhi ka kaam · ${cn}</small><b>${esc(c.x)}</b><time>${c.t}${s.done.includes(ci)?' · ✓ ho gaya':''}</time>`}
+else $('hNow').innerHTML=`<small>Din abhi shuru nahi hua</small><b>Pehla kaam: ${esc(p.T[0].x)}</b><time>${p.T[0].t}</time>`;
+const v=Math.round(s.done.length/p.T.length*100);
+$('hArc').setAttribute('stroke-dashoffset',(314.2*(1-v/100)).toFixed(1));
+$('hPc').textContent=v+'%';$('hCnt').textContent=s.done.length+' / '+p.T.length+' kaam pure';
+const next=p.T.map((x,i)=>({...x,i})).filter(x=>x.i>ci&&!s.done.includes(x.i)).slice(0,4);
+$('hUp').innerHTML=next.length?next.map(x=>`<li><time>${x.t}</time><span>${esc(x.x)}</span></li>`).join(''):'<li><time>✓</time><span>Aaj ke baaki kaam pure! Shabaash.</span></li>';
+}
+$('hGo').onclick=()=>{show(today());location.hash='aaj'};
+setInterval(home,60000);
+
+/* ---- Padhai tab ---- */
+const STUDY_RULES=[['Phone','Padhai ke time phone doosre kamre mein'],['Timer','45 min padhai, 5 min break'],['Notes','Har session ke end mein 3 line summary'],['Galtiyan','Mock test ki galtiyan alag copy mein'],['Revision','Sunday ko hafte ka revision'],['Thakaan','Bahut thake ho toh 20 min hi sahi, zero nahi']];
+function padhai(){
+const t=today(),y=t.getFullYear(),mo=t.getMonth();let sd=0,st=0,cd=0,ct=0;
+for(const x of DAYS){if(x.d.getFullYear()!==y||x.d.getMonth()!==mo)continue;const p=plan(x.d),dn=(store[x.k]||{}).done||[];p.T.forEach((q,i)=>{if(q.c==='ssc'){st++;if(dn.includes(i))sd++}if(q.c==='cod'){ct++;if(dn.includes(i))cd++}})}
+$('pS').textContent=sd+' / '+st;$('pC').textContent=cd+' / '+ct;
+$('pSb').style.width=(st?sd/st*100:0)+'%';$('pCb').style.width=(ct?cd/ct*100:0)+'%';
+}
+$('sscWeek').innerHTML=[1,2,3,4,5,6,0].map(w=>`<div><b>${DN[w]}</b><span>${SSC[w]}</span></div>`).join('');
+{const t=today(),ci=t.getFullYear()===2026?0:t.getMonth()+1;
+$('codeList').innerHTML=MONTHS.map((m,i)=>`<li class="${i===ci?'cur':''}"><b>${m.n}</b><span>${m.k}</span></li>`).join('');}
+$('studyRules').innerHTML=STUDY_RULES.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
+
+/* ---- History tab ---- */
+function history_(){
+const t=today(),tk=iso(t);let active=0,sum=0,cnt=0;
+const groups={};for(const x of DAYS){const g=x.d.getFullYear()+'-'+x.d.getMonth();(groups[g]=groups[g]||[]).push(x)}
+$('heat').innerHTML=Object.values(groups).map(arr=>{
+const d0=arr[0].d;
+return `<div class="hm"><b>${MN[d0.getMonth()].slice(0,3)} ${d0.getFullYear()}</b><div class="cells">${arr.map(x=>{const s=store[x.k],p=s?s.done.length/x.tot:0;if(s&&s.done.length)active++;if(x.d<=t){sum+=p;cnt++}return `<button data-d="${x.k}" class="${lvl(p)}${x.k===tk?' t':''}" title="${x.d.getDate()} ${MN[x.d.getMonth()].slice(0,3)}: ${Math.round(p*100)}%" aria-label="${x.d.getDate()} ${MN[x.d.getMonth()]}: ${Math.round(p*100)}%"></button>`}).join('')}</div></div>`}).join('');
+$('hActive').textContent=active;$('hAvg').textContent=(cnt?Math.round(sum/cnt*100):0)+'%';
+const rows=DAYS.filter(x=>x.d<=t).reverse().slice(0,30);
+$('log').innerHTML=rows.map(x=>{const s=store[x.k]||{done:[],note:''};return `<tr><td><button data-d="${x.k}">${x.d.getDate()} ${MN[x.d.getMonth()].slice(0,3)}</button></td><td>${s.done.length}/${x.tot}</td><td>${s.note?esc(s.note.slice(0,80))+(s.note.length>80?'…':''):'<span class="hint">–</span>'}</td></tr>`}).join('');
+$('mbars').innerHTML=Object.values(groups).map(arr=>{let tot=0,dn=0;for(const x of arr){tot+=x.tot;dn+=((store[x.k]||{}).done||[]).length}const v=tot?Math.round(dn/tot*100):0;const d0=arr[0].d;return `<div class="mr"><span>${MN[d0.getMonth()].slice(0,3)} ${d0.getFullYear()}</span><div class="prog"><i style="width:${v}%"></i></div><b>${v}%</b></div>`}).join('');
+}
+
+/* ---- events ---- */
+$('tasks').addEventListener('change',e=>{
+const i=+e.target.dataset.i,k=iso(cur),s=store[k]||(store[k]={done:[],note:''});
+s.done=e.target.checked?[...new Set([...s.done,i])].sort((a,b)=>a-b):s.done.filter(x=>x!==i);
+e.target.closest('li').classList.toggle('done',e.target.checked);
+pc($('tasks').children.length,s.done.length);persist(k);kpis();history_();
+});
+$('note').addEventListener('input',e=>{const k=iso(cur);(store[k]||(store[k]={done:[],note:''})).note=e.target.value;$('noteS').textContent='Saving…';persist(k)});
+$('date').addEventListener('change',e=>e.target.value&&show(parse(e.target.value)));
+$('prev').onclick=()=>show(add(cur,-1));
+$('next').onclick=()=>show(add(cur,1));
+$('today').onclick=()=>show(today());
+const openDay=e=>{const b=e.target.closest('button[data-d]');if(b){show(parse(b.dataset.d));location.hash='aaj';scrollTo(0,0)}};
+$('heat').addEventListener('click',openDay);$('log').addEventListener('click',openDay);
+$('res').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(parse(b.dataset.d))});
+$('q').addEventListener('input',e=>{
+const q=e.target.value.trim().toLowerCase(),r=$('res');
+if(q.length<2){r.innerHTML='';return}
+let m=q.match(/^day\s*(\d+)$/);
+if(m){show(add(CH,+m[1]-1));r.innerHTML='';return}
+m=q.match(/^(\d{1,2})[\s\-/]*([a-z]+|\d{1,2})/);
+if(m){const mo=isNaN(m[2])?MN.findIndex(x=>x.toLowerCase().startsWith(m[2].slice(0,3))):(+m[2])-1;
+if(mo>=0&&mo<12){const y=(mo===11&&+m[1]>=12&&!q.includes('2027'))?2026:2027;show(new Date(y,mo,+m[1]));r.innerHTML='';return}}
+const out=DAYS.filter(x=>{const p=plan(x.d);return p.T.some(t=>t.x.toLowerCase().includes(q))||p.m.th.toLowerCase().includes(q)}).slice(0,30);
+r.innerHTML=out.length?out.map(x=>`<button data-d="${x.k}">${x.d.getDate()} ${MN[x.d.getMonth()].slice(0,3)} ${x.d.getFullYear()}</button>`).join(''):'<span class="hint">Kuch nahi mila. "Day 40", "15 March" ya "interview" try karo.</span>';
+});
+
+$('bk').onclick=()=>{const b=new Blob([JSON.stringify(store)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mission2027-backup-'+iso(today())+'.json';a.click();$('bs').textContent='Backup download ho gaya.'};
+$('rs').onclick=()=>$('rf').click();
+$('rf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(typeof d!=='object'||!d)throw 0;for(const k in d)if(/^\d{4}-\d{2}-\d{2}$/.test(k))store[k]={done:(d[k].done||[]).filter(Number.isInteger),note:String(d[k].note||'')};saveLocal();show(cur);history_();kpis();$('bs').textContent='Record wapas aa gaya ✓'}catch(x){$('bs').textContent='Ye file sahi backup nahi hai.'}};
+
+/* ---- tabs ---- */
+const TABS=['home','aaj','history','padhai','goals','english','content','habits','balance'];
+const tab=()=>{const h=location.hash.slice(1);return TABS.includes(h)?h:'home'};
+function route(){const t=tab();for(const s of document.querySelectorAll('[data-tab]'))s.classList.toggle('on',s.dataset.tab===t);for(const a of $('tabs').children){if(a.getAttribute('href')==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* ---- static tabs ---- */
+$('lifeGoals').innerHTML=LIFE.map(([a,b])=>`<div class="card"><b>${a}</b>${b}</div>`).join('');
+$('aims').innerHTML=AIMS.map(([a,b])=>`<div><span>${a}</span>${b}</div>`).join('');
+$('engSteps').innerHTML=MONTHS.map(m=>`<div class="st"><b>${m.n}</b><div>${m.th}<br><small>${m.t.slice(0,4).join(' · ')}</small><div class="prog" style="margin-top:8px"><i style="width:${m.lv}%"></i></div></div><em>${m.lv}%</em></div>`).join('');
+$('weekSys').innerHTML=['Sunday: batch recording + 6 scripts likhna','Monday se Saturday: subah record, shaam upload','Hafte mein 2 reels Instagram pe','Har upload ke baad 10 comments ka reply','Friday: analytics dekhna, kaunsi video chali','Tone hamesha confident, sympathy wali kahani nahi'].map(x=>`<li>${x}</li>`).join('');
+$('vidFmt').innerHTML=['0:00 Hook: ek sawaal ya galti jo sab karte hain','0:30 "Day N of 365": aaj kya seekhenge','1:00 Topic samjhana, Hinglish mein','4:00 10 example sentences','7:00 Practice: viewers ke saath bolna','9:00 Homework: comment mein 1 sentence likho'].map(x=>`<li>${x}</li>`).join('');
+$('contentMs').innerHTML=MONTHS.map(m=>`<li><b>${m.n}:</b> ${m.c}</li>`).join('');
+$('wk').innerHTML=WEAK.map(([a,b])=>`<div><s>${a}</s><em>→</em><span>${b}</span></div>`).join('');
+const SP=[['Neend',7.5,'#41536b'],['Job',8,'#7b8794'],['English',2,'#ff7a1a'],['Content',1.5,'#d6457a'],['Coding',.75,'#2b8fd9'],['SSC',.75,'#6a5acd'],['Health',.5,'#2e9e5b'],['Life',3,'#b08900']];
+$('split').innerHTML=SP.map(([n,h,c])=>`<span style="width:${h/24*100}%;background:${c}" title="${n}: ${h} ghante">${h>=2?h+'h':''}</span>`).join('');
+$('sl').innerHTML=SP.map(([n,h,c])=>`<span style="--c:${c}">${n} ${h}h</span>`).join('');
+$('rules').innerHTML=RULES.map(([a,b])=>`<div class="card"><b>${a}</b>${b}</div>`).join('');
+
+route();
+const h0=location.hash.slice(1);
+show(/^\d{4}-\d{2}-\d{2}$/.test(h0)?parse(h0):today());
+history_();kpis();
+}
+</script>
+</body>
+</html>
